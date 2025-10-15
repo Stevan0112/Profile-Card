@@ -1,0 +1,119 @@
+/* ===== Basic Selector: element selector ===== */
+body {
+  background: linear-gradient(to bottom, #ffffff, #afafaf);
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0; /* Hilangkan margin default */
+}
+
+/* ===== Box Model applied to card ===== */
+article {
+  position: relative;
+  width: 300px;
+  height: 450px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #bfbfbf; /* BORDER */
+  margin: 20px; /* MARGIN */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  background-image: url("img/CVPhoto-removebg-preview.png");
+  background-size: cover;
+  background-position: top center; /* agar wajah tetap terlihat di atas */
+}
+
+/* ===== Overlay ===== */
+article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  z-index: 1; /* overlay di atas gambar tapi di bawah teks */
+}
+
+/* ===== Konten di atas overlay ===== */
+.card-content {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  padding: 20px; /* ruang di dalam card */
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  transition: all 0.5s ease;
+  color: #222;
+}
+
+article:hover .card-content {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.85) 5%,
+    rgba(255, 255, 255, 0.6) 35%,
+    rgba(255, 255, 255, 0.3) 75%
+  );
+}
+article:hover .card-content p {
+  color: #000000;
+}
+
+/* ===== Basic Selector: class selector ===== */
+.name {
+  font-size: 1.4em;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.bio {
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+/* ===== Daftar sosial media ===== */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 15px;
+}
+
+ul a {
+  color: #444;
+  text-decoration: none;
+  font-size: 1.2em;
+  margin-right: 10px;
+  transition: color 0.3s ease;
+}
+
+ul a:hover {
+  color: #111;
+}
+
+/* ===== Tombol Follow ===== */
+.follow-btn {
+  display: block; /* ubah jadi block agar bisa full width */
+  width: 100%; /* tombol selebar container-nya */
+  background: linear-gradient(to right, #ffffff, #e8e8e8);
+  color: #333;
+  border: none;
+  border-radius: 16px; /* sudut bawah membulat mengikuti card */
+  padding: 14px 0; /* atas-bawah saja, kiri-kanan tidak perlu */
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.follow-btn:hover {
+  background: linear-gradient(to right, #f6f6f6, #dcdcdc);
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
